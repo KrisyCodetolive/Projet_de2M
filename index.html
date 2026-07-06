@@ -23,6 +23,16 @@
         const h1 = document.querySelector("h1");
         h1.textContent = `${h1.textContent} ${nom}`;
 
+        //version 5
+        const input = document.querySelector("input");
+
+        input.addEventListener("change", () => {
+        const annee = parseInt(input.value);
+
+        const age = getAge(annee);
+        alert(`Tu as ${age} ans.`);
+    });
+
     })
 
     //version 4
