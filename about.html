@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        #screen {
+            font-size: 1.2em;
+            min-height: 80px;
+            margin: 20px 0;
+        }
+
+        #jokebtn {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="screen">Cliquez pour commencer</div>
+    <button id="jokebtn">Generez blague</button>
+
+    <script>
+        const screen = document.getElementById('screen');
+        const btn = document.getElementById('jokebtn');
+        async function joke() {
+            try {
+                btn.disabled = true;
+                screen.textContent = "chargement...";
+                const response = await fetch('https://v2.jokeapi.dev/joke/Any?Safe-mode&lang=fr');
+
+                if (!response.ok) {
+                    screen.textContent = 'erreur lors du chargement';
+                }
+                const dat = await response.json()
+                if (dat.type === "single") {
+                    screen.textContent = `${dat.joke}`;
+                } else {
+                    screen.innerHTML = `${dat.setup} <br><p>Reponse : ${dat.delivery}</p>`;
+                }
+            } catch (error) {
+                screen.textContent = "erreur lors de la recuperation des données";
+            }
+            finally {
+                btn.disabled = false;
+            }
+        }
+        btn.addEventListener("click", joke);
+        addEventListener("keydown", (event) => {
+            if (event.key === 'Enter') {
+                joke();
+            }
+        })
+    </script>
+</body>
+
+</html>
